@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiktok lite</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 50px;
+            
+            position: relative; 
+            overflow: auto; 
+        }
+        h1 {
+            color: pink;
+            font-size: 48px;
+            font-weight: bold;
+        }
+       
+        .text {
+            background: pink;
+            color: red;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 2rem;
+            overflow: hidden; 
+            width: 20%;
+            text-align: center;
+            padding: 5px 0;
+            box-sizing: border-box; 
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap; 
+            width: 100%; 
+            height: auto; 
+            justify-content: flex-start; 
+        }
+
+        .heart {
+            position: absolute; 
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            transform: rotate(-45deg);
+            z-index: 10; 
+            animation: pulse 1.5s infinite alternate; 
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            Tạo hình tròn border-radius: 50%; 
+        } 
+        .heart::before {
+            top: -10px; 
+            left: 0;
+        }
+        .heart::after {
+            left: 10px;
+            top: 0;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1) rotate(-45deg); opacity: 0.8; }
+            100% { transform: scale(1.2) rotate(-45deg); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Bảo Ngọc xinh đẹp nhất thế giới</h1> 
+    
+    <video src="7224861823854.mp4" controls></video>
+    
+    <div class="container" id="content"></div>
+
+    <script>
+        const container = document.getElementById("content");
+        const total = 50;
+        for (let i = 0; i < total; i++) {
+            const span = document.createElement("div");
+            span.className = "text";
+            span.textContent = "BẢO NGỌC ĐÁNG IU";
+            container.appendChild(span); }
+        const numberOfHearts = 20;
+        const body = document.body;
+
+        for (let i = 0; i < numberOfHearts; i++) {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            
+            const randomX = Math.floor(Math.random() * window.innerWidth); 
+            const randomY = Math.floor(Math.random() * (document.body.scrollHeight || window.innerHeight)); 
+
+            heart.style.left = randomX + "px";
+            heart.style.top = randomY + "px";
+          
+            heart.style.animationDelay = (Math.random() * 2) + "s";
+            
+            const size = Math.floor(Math.random() * 20) + 10;
+            heart.style.width = size + "px";
+            heart.style.height = size + "px";
+            
+            heart.style.setProperty('--heart-size', size + 'px'); 
+
+            body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
